@@ -1321,239 +1321,24 @@
   }
 
   /* ---------- Account picker (components/sections/AccountPicker.tsx) ---------- */
-  /* Size dial: one column per size. The track runs from the middle of the first column to the middle of the
-     last; the thumb (bubble + knob) is one column wide and moved along by --i. */
-  .dial {
-    --rail-y: 3.5rem;
+  /* Gold light that travels along the outlined size watermark. */
+  .wm-sweep {
+    transform-box: fill-box;
+    animation: wm-sweep 4.5s ease-in-out infinite;
   }
-  .dial-track,
-  .dial-ruler {
-    position: absolute;
-    inset-inline: calc(50% / var(--stops));
+  @keyframes wm-sweep {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
   }
-  .dial-track {
-    top: calc(var(--rail-y) - 0.25rem);
-    height: 0.5rem;
-    border-radius: 9999px;
-    background: var(--color-lilac-200);
-    box-shadow: inset 0 1px 2px rgb(67 24 111 / 0.18);
-  }
-  .dial-fill {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(90deg, var(--color-purple), var(--color-yellow));
-    background: linear-gradient(90deg in oklch, var(--color-purple), var(--color-yellow));
-    box-shadow: 0 0 14px rgb(252 204 40 / 0.45);
-    transform-origin: 0 50%;
-    transform: scaleX(calc(var(--i) / (var(--stops) - 1)));
-    transition: transform 0.6s var(--ease-spring);
-  }
-  .dial-ruler {
-    top: calc(var(--rail-y) + 0.95rem);
-    height: 0.35rem;
-    border-right: 1px solid var(--color-lilac-300);
-    background: repeating-linear-gradient(
-      90deg,
-      var(--color-lilac-300) 0 1px,
-      transparent 1px calc(100% / (4 * (var(--stops) - 1)))
-    );
-  }
-  .dial-stops {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
-  }
-  .dial-stop {
-    position: relative;
-    padding-top: calc(var(--rail-y) + 1.9rem);
-  }
-  .dial-dot {
-    position: absolute;
-    left: 50%;
-    top: var(--rail-y);
-    width: 0.625rem;
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    border-radius: 9999px;
-    background: #fff;
-    box-shadow: 0 0 0 1.5px var(--color-lilac-400);
-    transition:
-      background-color 0.3s,
-      box-shadow 0.3s,
-      scale 0.3s var(--ease-spring);
-  }
-  .dial-dot[data-on] {
-    background: var(--color-purple);
-    box-shadow: 0 0 0 2px #fff;
-  }
-  .dial-stop:hover .dial-dot {
-    scale: 1.45;
-  }
-  .dial-thumb {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: calc(100% / var(--stops));
-    pointer-events: none;
-    transform: translateX(calc(var(--i) * 100%));
-    transition: transform 0.6s var(--ease-spring);
-  }
-  .dial-bubble {
-    /* 0.5 at the first stop, -0.5 at the last: the bubble leans inward at the ends, its pointer leans back. */
-    --edge: calc(0.5 - var(--i) / (var(--stops) - 1));
-    position: absolute;
-    left: 50%;
-    top: 0;
-    translate: calc(-50% + var(--edge) * 36%) 0;
-    transition: translate 0.6s var(--ease-spring);
-    display: grid;
-    place-items: center;
-    height: 2.15rem;
-    padding-inline: 0.75rem;
-    border-radius: 0.75rem;
-    background: var(--color-ink);
-    color: #fff;
-    white-space: nowrap;
-    box-shadow: 0 14px 24px -12px rgb(26 4 31 / 0.75);
-  }
-  .dial-bubble::after {
-    content: "";
-    position: absolute;
-    left: calc(50% - var(--edge) * 36%);
-    top: 100%;
-    width: 0.6rem;
-    aspect-ratio: 1;
-    translate: -50% -60%;
-    rotate: 45deg;
-    border-radius: 0.125rem;
-    background: inherit;
-    transition: left 0.6s var(--ease-spring);
-  }
-  .dial-knob,
-  .dial-halo {
-    position: absolute;
-    left: 50%;
-    top: var(--rail-y);
-    width: 1.75rem;
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    border-radius: 9999px;
-  }
-  .dial-knob {
-    background: radial-gradient(circle, var(--color-yellow) 0 32%, #fff 36%);
-    box-shadow:
-      0 0 0 1px rgb(95 37 158 / 0.2),
-      0 8px 18px -6px rgb(67 24 111 / 0.65);
-  }
-  .dial-halo {
-    border: 2px solid var(--color-yellow);
-    animation: halo 0.8s var(--ease-out-expo) both;
-  }
-
-  /* Account card. --rx/--ry tilt it and --mx/--my move the sheen; AccountPicker sets them from the mouse. */
-  .acct-tilt {
-    transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: transform 0.6s var(--ease-out-expo);
-  }
-  .acct-card {
-    background:
-      radial-gradient(120% 55% at 100% 0%, color-mix(in srgb, var(--color-yellow) 22%, transparent), transparent 62%),
-      radial-gradient(110% 70% at 0% 100%, color-mix(in srgb, var(--color-purple) 95%, transparent), transparent 70%),
-      var(--color-deep);
-  }
-  .acct-sheen {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(24rem circle at var(--mx, 90%) var(--my, 0%), rgb(164 107 255 / 0.12), transparent 60%);
-  }
-
-  /* Pay vs get meter: both bars share one scale (--fee = fee / reward). */
-  .meter-track {
-    position: relative;
-    display: block;
-    height: 1.125rem;
-    border-radius: 9999px;
-    background: color-mix(in srgb, var(--color-lilac-200) 55%, transparent);
-  }
-  .meter-bar {
-    position: absolute;
-    inset-block: 0;
-    left: 0;
-    border-radius: inherit;
-    transform-origin: 0 50%;
-    transition: width 0.9s var(--ease-out-expo);
-  }
-  .meter-pay {
-    width: calc(var(--fee) * 100%);
-    background: linear-gradient(90deg, #ffd9d2, var(--color-salmon));
-  }
-  .meter-get {
-    width: 100%;
-    background: linear-gradient(90deg, var(--color-deep), var(--color-purple) 55%, #a46bff);
-    box-shadow: 0 8px 18px -8px rgb(95 37 158 / 0.8);
-  }
-  .meter-tag {
-    position: absolute;
-    right: 0.5rem;
-    top: 50%;
-    translate: 0 -50%;
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1;
-    color: #fff;
-    white-space: nowrap;
-    animation: rise 0.5s var(--ease-out-expo) both;
-  }
-  .meter-axis {
-    position: relative;
-    height: 2.25rem;
-  }
-  .meter-axis::before {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: 50%;
-    height: 1px;
-    background: repeating-linear-gradient(90deg, var(--color-lilac-300) 0 6px, transparent 6px 12px);
-  }
-  /* Turns half a turn for every step along the size dial. */
-  .meter-badge {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    aspect-ratio: 1;
-    translate: -50% -50%;
-    rotate: calc(var(--i) * 180deg);
-    border-radius: 9999px;
-    background: var(--color-yellow);
-    color: var(--color-ink);
-    box-shadow:
-      0 0 0 4px var(--color-paper),
-      0 6px 16px -4px rgb(252 204 40 / 0.8);
-    transition: rotate 0.8s var(--ease-spring);
-  }
-  /* A gold beam runs round the edge. */
-  .acct-beam {
-    position: absolute;
-    inset: 0;
-    padding: 1.5px;
-    border-radius: inherit;
-    pointer-events: none;
-    background: conic-gradient(from var(--beam), transparent 0 62%, var(--color-yellow) 80%, #fff 84%, transparent 92%);
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
-    animation: beam 6s linear infinite;
-  }
-  .rate-ring {
-    background: conic-gradient(var(--color-purple) var(--ring), var(--color-lilac-200) 0);
-    mask: radial-gradient(farthest-side, transparent calc(100% - 0.3rem), #000 calc(100% - 0.28rem));
-    transition: --ring 0.9s var(--ease-out-expo);
+  @media (prefers-reduced-motion: reduce) {
+    .wm-sweep {
+      animation: none;
+      transform: translateX(80%);
+    }
   }
   /* Light sweeps across the buy button on hover. */
   .buy::after {
@@ -1568,47 +1353,6 @@
   .buy:hover::after {
     translate: 260% 0;
     transition: translate 0.9s var(--ease-out-expo);
-  }
-
-  /* %/$ switch. The edge in front moves first, so the knob stretches on its way across. */
-  .seg-knob {
-    position: absolute;
-    inset-block: 0.25rem;
-    left: calc(0.25rem + var(--i) * (50% - 0.25rem));
-    right: calc(0.25rem + (1 - var(--i)) * (50% - 0.25rem));
-    transition:
-      left 0.5s var(--ease-out-expo) var(--lag-l, 0s),
-      right 0.5s var(--ease-out-expo) var(--lag-r, 0s);
-  }
-
-  /* Rule tiles: a soft light follows the mouse over the tile and its edge (--x/--y set in AccountPicker). */
-  .rule-tile::before,
-  .rule-tile::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.4s;
-  }
-  .rule-tile::before {
-    z-index: -1;
-    background: radial-gradient(16rem circle at var(--x, 50%) var(--y, 50%), rgb(95 37 158 / 0.08), transparent 70%);
-  }
-  .rule-tile::after {
-    padding: 1px;
-    background: radial-gradient(12rem circle at var(--x, 50%) var(--y, 50%), rgb(95 37 158 / 0.6), transparent 70%);
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
-  }
-  .rule-grid:hover .rule-tile::before,
-  .rule-grid:hover .rule-tile::after {
-    opacity: 1;
-  }
-  .hazard-move {
-    animation: hazard-move 1.4s linear infinite;
   }
 
   /* ---------- Ticket shapes ---------- */
@@ -1980,17 +1724,6 @@
       animation-name: scrub-slide;
     }
 
-    /* Rules: tickets roll in from below and roll away under the header, like a drum. */
-    .scrub-drum {
-      animation:
-        drum-in linear both,
-        drum-out linear forwards;
-      animation-timeline: view(), view(block 5.5rem 0);
-      animation-range:
-        cover 0% cover 36vh,
-        exit 0% exit 100%;
-    }
-
     /* Step cards turn like book pages, same as pipzefunded's ScrollFlip: every card after the first starts folded up
        over the card above (its front is a copy of that card), lifts off it and turns down onto its own spot. A card
        turns while its row moves its own height plus the gap, so it has landed when the next one starts. The li only
@@ -2169,60 +1902,6 @@
       animation-range: cover calc(4% + var(--c) * 0.9%) cover calc(22% + var(--c) * 0.9%);
     }
 
-    /* Account picker: the dial draws in from the left, the card stands up, rule tiles fold down row by row. */
-    .dial {
-      view-timeline: --dial block;
-    }
-    .dial-track {
-      transform-origin: 0 50%;
-      animation: grow-x linear both;
-      animation-timeline: --dial;
-      animation-range: cover 5% cover 35%;
-    }
-    .dial-ruler {
-      animation: fade linear both;
-      animation-timeline: --dial;
-      animation-range: cover 20% cover 40%;
-    }
-    .dial-stop {
-      animation: stop-in linear both;
-      animation-timeline: --dial;
-      animation-range: cover calc(8% + var(--k) * 3%) cover calc(24% + var(--k) * 3%);
-    }
-    .dial-thumb {
-      animation: thumb-in linear both;
-      animation-timeline: --dial;
-      animation-range: cover 28% cover 42%;
-    }
-    .card-rise {
-      transform-origin: 50% 100%;
-      animation: card-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 5% cover 35%;
-    }
-    .tile-in {
-      --s: 0;
-      transform-origin: 50% 0;
-      animation: tile-in linear both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--s) * 12%) cover calc(26% + var(--s) * 4%);
-    }
-    @media (width >= 40rem) {
-      .tile-in {
-        --s: var(--s2);
-      }
-    }
-    .gauge {
-      animation: gauge-in linear both;
-      animation-timeline: view();
-      animation-range: entry 30% cover 40%;
-    }
-    .meter-bar {
-      animation: meter-grow linear both;
-      animation-timeline: view();
-      animation-range: entry 40% cover 45%;
-    }
-
     /* Words pass through purple on their way from faint to full colour, in reading order. */
     .wave {
       --wave-from: var(--color-lilac-300);
@@ -2357,26 +2036,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes drum-in {
-  from {
-    opacity: 0;
-    transform: perspective(1000px) rotateX(-55deg) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes drum-out {
-  from {
-    opacity: 1;
-    transform: none;
-  }
-  to {
-    opacity: 0.1;
-    transform: perspective(1000px) rotateX(50deg) scale(0.92);
   }
 }
 @keyframes page-turn {
@@ -2818,94 +2477,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes stop-in {
-  from {
-    opacity: 0;
-    translate: 0 0.75rem;
-  }
-  to {
-    opacity: 1;
-    translate: none;
-  }
-}
-@keyframes thumb-in {
-  from {
-    opacity: 0;
-    translate: 0 -0.75rem;
-  }
-  to {
-    opacity: 1;
-    translate: none;
-  }
-}
-@keyframes card-rise {
-  from {
-    opacity: 0;
-    transform: perspective(1400px) rotateX(30deg) translateY(3rem) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes tile-in {
-  from {
-    opacity: 0;
-    transform: perspective(1000px) rotateX(-32deg) translateY(1.5rem) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes meter-grow {
-  from {
-    scale: 0 1;
-  }
-}
-@keyframes halo {
-  from {
-    opacity: 0.8;
-    scale: 1;
-  }
-  to {
-    opacity: 0;
-    scale: 2.8;
-  }
-}
-@keyframes gauge-in {
-  from {
-    opacity: 0;
-    rotate: -150deg;
-    scale: 0.6;
-  }
-  to {
-    opacity: 1;
-    rotate: none;
-    scale: none;
-  }
-}
-@keyframes hazard-move {
-  to {
-    /* One stripe period along x for a -45deg, 24px pattern (24 * sqrt 2). */
-    background-position-x: 33.94px;
-  }
-}
-@property --beam {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@property --ring {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 0%;
-}
-@keyframes beam {
-  to {
-    --beam: 360deg;
   }
 }
 

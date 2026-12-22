@@ -8,7 +8,7 @@ const cut = CTA.title.lastIndexOf(" ") + 1;
 /** A torn ticket: the yellow stub asks the question, the dark stub ticks off the facts. */
 export default function CtaBand() {
   return (
-    <section className="shell overflow-x-clip pb-20 sm:pb-24">
+    <section className="shell overflow-x-clip pb-20 pt-20 sm:pb-24 sm:pt-24">
       <Reveal
         variant="flip"
         className="scrub-cta relative isolate grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]"

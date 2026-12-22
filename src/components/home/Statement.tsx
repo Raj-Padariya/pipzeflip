@@ -19,7 +19,7 @@ function ArrowLink({ href, children }: { href: string; children: string }) {
 /** Two editorial blocks: what PipzeFlip is, and why it is called Flip. */
 export default function Statement() {
   return (
-    <section className="shell py-24 sm:py-32">
+    <section className="shell pb-6 pt-24 sm:pb-8 sm:pt-28">
       <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
         <p className="wave font-display text-[clamp(1.55rem,3.2vw,2.6rem)] font-medium leading-[1.22] tracking-[-0.025em] text-ink lg:col-span-8">
           <LitWords text={ABOUT.paragraphs[0]} />

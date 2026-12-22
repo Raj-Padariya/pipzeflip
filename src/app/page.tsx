@@ -16,12 +16,12 @@ export default function Home() {
     <>
       <IntroLoader />
       <PhoneHero />
+      <AccountsSection />
       <KeyFacts />
-      <ReadBeforeBuy className="mt-16 sm:mt-20" />
+      <ReadBeforeBuy className="mt-8 sm:mt-10" />
       <Statement />
       <FlipTicker />
       <Steps />
-      <AccountsSection />
       <CtaBand />
     </>
   );

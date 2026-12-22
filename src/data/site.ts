@@ -221,40 +221,6 @@ export const HOW_IT_WORKS_PAGE = {
   noteText: "we flip your trade to the other side. That is how the reward is funded, and it is also why we gain when you lose.",
 };
 
-export const RULES = [
-  { lead: "Account sizes.", text: "$500, $1,000, $1,500, $2,000, $2,500, $3,500, $5,000 or $10,000 virtual balance." },
-  {
-    lead: "Fee: $1 under 20% of the account size",
-    text: ", charged once and never refunded, including after a breach. Example: $1,000 account = $199 fee.",
-  },
-  {
-    lead: "Daily profit limit: 3%.",
-    text: "If your equity rises 3% above its level at the start of the day (00:00 UTC), open trades included, the account is breached and closed.",
-  },
-  {
-    lead: "Total profit limit: 5%.",
-    text: "If your equity rises above the lowest point the account has reached by 5% of the account size, open trades included, the account is breached and closed. The limit moves down with your losses. Example: a $1,000 account that has fallen to $600 closes at $650.",
-  },
-  {
-    lead: "Loss target: 95%.",
-    text: "The account passes and closes when your closed trades have lost 95% of the account size. Close all open trades first. There is no daily loss limit.",
-  },
-  {
-    lead: "Reward: 40% to 61% of the account size.",
-    text: "$500 = 40%, $1,000 = 43%, $1,500 = 46%, $2,000 = 49%, $2,500 = 52%, $3,500 = 55%, $5,000 = 58%, $10,000 = 61%. It is paid once, and only when the full loss target is reached. A smaller loss pays nothing.",
-  },
-  {
-    lead: "Minimum trade time: 3 minutes.",
-    text: "A losing trade closed sooner still reduces your balance, but it does not count toward the loss target. If such trades lose more than about 5% of the account size, the target can no longer be reached.",
-  },
-  { lead: "Minimum trading days: 1.", text: "You can pass on your first trading day." },
-  {
-    lead: "Getting paid.",
-    text: "The reward is added to your Rewards page by itself when the account passes. Your identity check (KYC) must be approved and a payout method saved. Our team then reviews the account and pays the reward.",
-  },
-  { lead: "No profit payout.", text: "Trading profit is not paid out. A profit-limit breach ends the account with no reward." },
-  { lead: "Our side.", text: "We mirror your trades in reverse with our liquidity provider." },
-];
 
 export const REWARD_PAGE = {
   kicker: "Reward",

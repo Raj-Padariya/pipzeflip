@@ -5,7 +5,7 @@ import { HOME_ACCOUNTS } from "@/data/site";
 
 export default function AccountsSection() {
   return (
-    <section className="relative isolate overflow-clip py-24 sm:py-32">
+    <section className="relative isolate overflow-clip pb-8 pt-16 sm:pb-10 sm:pt-20">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="grid-lines absolute inset-x-0 top-0 h-[48rem] [--grid:rgb(95_37_158/0.07)]" />
         <div className="absolute -right-48 top-0 size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgb(95_37_158/0.16),transparent)]" />
