@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local check output / screenshots
+/tsc-out.txt
+/eslint-out.txt
+/.*.png
