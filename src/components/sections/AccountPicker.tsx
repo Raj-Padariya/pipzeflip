@@ -50,7 +50,7 @@ export default function AccountPicker({ level = 3, head }: Props) {
             <span className="flex items-center justify-between gap-2">
               <span className="font-display text-lg font-semibold tracking-tight">{usd(acc.size)}</span>
               {i === DEFAULT_ACCOUNT && (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-yellow px-2 py-0.5 text-[10.5px] font-bold text-ink shadow-[0_4px_12px_-4px_rgb(252_204_40/0.9)]">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-yellow px-2 py-0.5 text-[10.5px] font-bold text-ink shadow-[0_4px_12px_-4px_rgb(252_204_40/0.9)] max-sm:absolute max-sm:-top-2.5 max-sm:right-2">
                   <Crown />
                   Popular
                 </span>

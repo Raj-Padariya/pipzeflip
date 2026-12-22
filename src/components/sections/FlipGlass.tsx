@@ -18,7 +18,7 @@ function Tag({ pre, post }: { pre: [string, ReactNode]; post: [string, ReactNode
       {[pre, post].map(([label, value], k) => (
         <div key={label + k} className={`col-start-1 row-start-1 ${k ? "hg-post" : "hg-pre"}`}>
           <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-deep/55">{label}</p>
-          <div className="font-display text-[1.7rem] font-bold leading-tight tabular-nums tracking-tight">{value}</div>
+          <div className="font-display text-[1.4rem] font-bold leading-tight min-[400px]:text-[1.7rem] tabular-nums tracking-tight">{value}</div>
         </div>
       ))}
     </div>
@@ -30,7 +30,7 @@ export default function FlipGlass() {
   return (
     <figure className="w-full max-w-[30rem] rounded-3xl bg-white/75 p-4 shadow-[0_20px_40px_-24px_rgb(67_24_111/0.45)] ring-1 ring-deep/10 backdrop-blur-md">
       <div className="flex items-stretch gap-3">
-      <svg viewBox="0 0 80 120" aria-hidden="true" className="h-36 w-24 shrink-0 overflow-visible">
+      <svg viewBox="0 0 80 120" aria-hidden="true" className="h-30 w-20 shrink-0 overflow-visible min-[400px]:h-36 min-[400px]:w-24">
         <defs>
           <clipPath id="hg-top">
             <path d={TOP} />
@@ -61,7 +61,7 @@ export default function FlipGlass() {
             "Your reward",
             <span key="r" className="flex items-center gap-2 text-[#1f9d5c]">
               +{usd(rewardOf(A))}
-              <span className="rounded-full bg-mint/30 px-2 py-0.5 font-sans text-[10px] font-bold uppercase tracking-wider">Paid</span>
+              <span className="rounded-full bg-mint/30 px-2 py-0.5 font-sans text-[10px] max-[379px]:hidden font-bold uppercase tracking-wider">Paid</span>
             </span>,
           ]}
         />
@@ -77,9 +77,9 @@ export default function FlipGlass() {
       </figcaption>
       <ol aria-hidden="true" className="mt-4 grid grid-cols-3 gap-1.5">
         {STEPS.map((s, k) => (
-          <li key={s} className={`hg-step hg-s${k + 1} flex items-center gap-1.5 rounded-full py-1 pl-1 pr-2 text-[11px] font-semibold`}>
-            <span className="hg-num grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-bold">{k + 1}</span>
-            <span className="truncate">{s}</span>
+          <li key={s} className={`hg-step hg-s${k + 1} flex items-center justify-center gap-1.5 rounded-xl px-1.5 py-1.5 text-center text-[10.5px] font-semibold leading-tight sm:justify-start sm:rounded-full sm:py-1 sm:pl-1 sm:pr-2 sm:text-left sm:text-[11px]`}>
+            <span className="hg-num hidden size-5 shrink-0 place-items-center rounded-full text-[10px] font-bold sm:grid">{k + 1}</span>
+            <span className="sm:truncate">{s}</span>
           </li>
         ))}
       </ol>

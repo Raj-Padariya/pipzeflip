@@ -42,7 +42,7 @@ export default function CtaBand() {
             {KEY_FACTS.map((fact, k) => (
               <li
                 key={fact.label}
-                className="cta-row flex items-center gap-4 rounded-2xl bg-white/[0.06] px-4 py-3 ring-1 ring-inset ring-white/10"
+                className="cta-row flex items-center gap-3 rounded-2xl bg-white/[0.06] px-4 py-3 ring-1 ring-inset ring-white/10 sm:gap-4"
                 style={{ "--k": k }}
               >
                 <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7 shrink-0">
@@ -56,8 +56,8 @@ export default function CtaBand() {
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span className="font-mono text-xs uppercase tracking-[0.18em] text-lilac-300">{fact.label}</span>
-                <span className="ml-auto font-display text-xl font-semibold tracking-[-0.02em] text-yellow sm:text-2xl">
+                <span className="font-mono text-xs uppercase tracking-[0.12em] text-lilac-300 sm:tracking-[0.18em]">{fact.label}</span>
+                <span className="ml-auto whitespace-nowrap font-display text-lg font-semibold tracking-[-0.02em] text-yellow min-[380px]:text-xl sm:text-2xl">
                   {fact.value}
                 </span>
               </li>

@@ -35,7 +35,7 @@ export default function Header() {
         }`}
       />
       <div className="relative mx-auto max-w-6xl">
-        <div className="relative flex h-14 items-center justify-between gap-3 rounded-full bg-white pl-4 pr-2 shadow-[0_12px_40px_-14px_rgb(26_4_31/0.4)] ring-1 ring-ink/5 sm:h-16 sm:pl-6">
+        <div className="relative flex h-14 items-center justify-between gap-2 rounded-full sm:gap-3 bg-white pl-4 pr-2 shadow-[0_12px_40px_-14px_rgb(26_4_31/0.4)] ring-1 ring-ink/5 sm:h-16 sm:pl-6">
           <Link href="/" aria-label="PipzeFlip home" className="shrink-0 rounded-md">
             <Image
               src="/brand/pipzeflip-logo-header.png"
@@ -43,7 +43,7 @@ export default function Header() {
               width={300}
               height={58}
               loading="eager"
-              className="h-8 w-auto sm:h-9"
+              className="h-6 w-auto min-[380px]:h-8 sm:h-9"
             />
           </Link>
 
@@ -74,7 +74,7 @@ export default function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1 min-[380px]:gap-1.5">
             <a
               href={LINKS.login}
               className="hidden rounded-full px-4 py-2.5 text-[14.5px] font-semibold text-ink/80 transition-colors hover:bg-lilac-50 hover:text-ink sm:block"
@@ -83,7 +83,7 @@ export default function Header() {
             </a>
             <a
               href={LINKS.register}
-              className="group inline-flex h-10 items-center rounded-full bg-purple px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-deep sm:h-11"
+              className="group inline-flex h-9 items-center whitespace-nowrap rounded-full bg-purple px-3.5 text-[13.5px] min-[380px]:h-10 min-[380px]:px-4 min-[380px]:text-[14.5px] sm:px-5 font-semibold text-white transition-colors hover:bg-deep sm:h-11"
             >
               <span className="flip-label">
                 <span>Sign up</span>
@@ -96,7 +96,7 @@ export default function Header() {
               aria-controls={menuId}
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((o) => !o)}
-              className="group grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-lilac-50 lg:hidden"
+              className="group grid size-9 place-items-center rounded-full text-ink min-[380px]:size-10 transition-colors hover:bg-lilac-50 lg:hidden"
             >
               <span aria-hidden="true" className="relative block h-3 w-5">
                 <span className="absolute left-0 top-0 h-0.5 w-5 rounded-full bg-current transition-transform duration-300 group-aria-expanded:translate-y-[5px] group-aria-expanded:rotate-45" />

@@ -21,7 +21,7 @@ export default function PhoneHero() {
       </div>
 
       <div className="shell grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-4">
-        <div className="relative">
+        <div className="relative min-w-0">
           {/* Frosts the dot field behind the copy; the soft mask keeps it from reading as a box. */}
           <div
             aria-hidden="true"
@@ -31,22 +31,22 @@ export default function PhoneHero() {
             {HERO.kicker.replace(" · ", "\u00a0· ")} <span className="text-yellow [text-shadow:0_0_1px_#43186f]">!</span>
           </p>
 
-          <h1 className="mt-6 w-fit whitespace-nowrap font-display text-[clamp(2.3rem,4.8vw,4rem)] font-bold leading-[0.98] tracking-[-0.045em]">
+          <h1 className="mt-6 w-fit whitespace-nowrap font-display text-[clamp(1.6rem,9.4vw,2.3rem)] font-bold sm:text-[clamp(2.3rem,4.8vw,4rem)] leading-[0.98] tracking-[-0.045em]">
             <span className="block animate-rise text-ink [--d:200ms]">Lose the account.</span>
             <span aria-hidden="true" className="mirror-axis-line my-[0.14em] block h-[2px] w-full origin-left [animation-delay:500ms]" />
             <span className="mirror-word block text-purple [animation-delay:700ms]">Get paid for it.</span>
           </h1>
 
-          <ol aria-label="How it works" className="mt-8 flex animate-rise flex-wrap items-center gap-1.5 text-[13px] font-semibold [--d:560ms]">
+          <ol aria-label="How it works" className="mt-8 grid animate-rise grid-cols-3 gap-1 text-[10.5px] font-semibold [--d:560ms] min-[380px]:gap-1.5 min-[380px]:text-[11.5px] sm:flex sm:flex-wrap sm:items-center sm:text-[13px]">
             {FLOW.map((s, k) => (
-              <li key={s.label} className="flex items-center gap-1.5">
+              <li key={s.label} className="flex min-w-0 items-center gap-1.5">
                 {k > 0 && (
-                  <span aria-hidden="true" className="text-deep/35">
+                  <span aria-hidden="true" className="hidden text-deep/35 sm:inline">
                     →
                   </span>
                 )}
-                <span className={`flex items-center gap-1.5 whitespace-nowrap rounded-full py-1 pl-1 pr-3 ring-1 ${s.tone}`}>
-                  <span className={`grid size-5 place-items-center rounded-full text-[10px] font-bold ${s.dot}`}>{k + 1}</span>
+                <span className={`flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-full py-1 pl-1 pr-2 ring-1 sm:w-auto sm:gap-1.5 sm:pr-3 ${s.tone}`}>
+                  <span className={`grid size-4 shrink-0 place-items-center rounded-full text-[9px] font-bold min-[380px]:size-5 min-[380px]:text-[10px] ${s.dot}`}>{k + 1}</span>
                   {s.label} <span className="tabular-nums">{s.value}</span>
                 </span>
               </li>
