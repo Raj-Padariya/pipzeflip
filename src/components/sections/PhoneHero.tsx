@@ -68,7 +68,7 @@ export default function PhoneHero() {
         <figure
           role="img"
           aria-label="Illustration: one phone pays the account fee; the other shows the account balance draining to $0, the trades printing, then a reward-paid popup with fireworks."
-          className="relative mx-auto h-[calc(38rem*var(--z))] w-[calc(36rem*var(--z))] [--z:0.6] min-[420px]:[--z:0.66] sm:[--z:0.85] lg:[--z:0.88] xl:[--z:1]"
+          className="relative mx-auto h-[calc(38rem*var(--z))] w-[calc(36rem*var(--z))] [--z:0.6] max-sm:hidden sm:[--z:0.85] lg:[--z:0.88] xl:[--z:1]"
         >
           <PhoneHeroArt />
         </figure>
